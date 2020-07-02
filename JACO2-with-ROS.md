@@ -96,13 +96,13 @@
   - The last two positions are *undefined* and *reserved* for further features.
 - **eg**: `j2n6s300` (default value) refers to *jaco v2 6DOF service 3 fingers*. Please be aware that not all options are valided for different robot types.
 
-  [[https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/gazebo_with_jaco2.png|alt=gazebo_with_jaco2]]
+  <img src="https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/gazebo_with_jaco2.png" width="640">
 
 - To show the robot's state in RViz,
   - Change Global Options > Fixed Frame to world
   - Click Add, and select rviz > RobotModel
 
-  [[https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/gazebo_with_jaco2_rviz.png|alt=gazebo_with_jaco2_rviz]]
+  <img src="https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/gazebo_with_jaco2_rviz.png" width="640">
 
 ### Move JACO2 in Gazebo using a position controller
 - ros_control [[link](http://wiki.ros.org/ros_control)]: A set of packages that include controller interfaces, controller managers, transmissions and hardware_interfaces.
@@ -120,4 +120,4 @@
   rostopic pub /j2n6s300/joint_4_position_controller/command std_msgs/Float64 "data: 1.5"
   ```
 
-  [[https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/move_jaco2_gazebo.png|alt=move_jaco2_gazebo]]
+  <img src="https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/move_jaco2_gazebo.png" width="640">
