@@ -1,5 +1,3 @@
-# JACO2 with ROS
-
 ## Table of Contents 
 - [Prerequisites](#prerequisites)
   - [Ubuntu 16.04](#ubuntu-1604)
