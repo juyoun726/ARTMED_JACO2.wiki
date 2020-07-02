@@ -8,6 +8,7 @@
   - [Test the stand-alone Gazebo](#Test-the-standalone-Gazebo)
   - [Test Gazebo with ROS](#test-gazebo-with-ros)
   - [Test JACO2 in Gazebo](#test-jaco2-in-gazebo)
+  - [Move JACO2 in Gazebo using a position controller](#move-jaco2-in-gazebo-using-a-position-controller)
 ***
 
 ## Prerequisites
@@ -112,3 +113,4 @@
 - Publish rostopic to control a joint (use *tab* for convenience)
   ```
   rostopic pub /j2n6s300/joint_4_position_controller/command std_msgs/Float64 "data: 1.5"
+  ```
