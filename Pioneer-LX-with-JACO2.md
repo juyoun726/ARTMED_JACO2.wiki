@@ -38,11 +38,11 @@ ROS packages to integrate a robot torso on Pioneer LX mobile platform with two J
   git clone https://github.com/ros-drivers/flir_ptu.git
   ```
 
-## Dependencies
-```
-sudo apt-get install ros-kinetic-serial
-sudo apt-get install ros-kinetic-joint-state-publisher-gui
-```
+- Dependencies
+  ```
+  sudo apt-get install ros-kinetic-serial
+  sudo apt-get install ros-kinetic-joint-state-publisher-gui
+  ```
 
 ## Preparation
 
