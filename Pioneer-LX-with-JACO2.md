@@ -32,7 +32,7 @@ ROS packages to integrate a robot torso on Pioneer LX mobile platform with two J
   ```
   <img src="https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/amr-pioneerlx-200h.jpg" width="160">
   
-- FLIR PTU ROS driver [[link](https://github.com/ros-drivers/flir_ptu)]
+- (option) FLIR PTU ROS driver [[link](https://github.com/ros-drivers/flir_ptu)]
   ```
   cd catkin_ws/src
   git clone https://github.com/ros-drivers/flir_ptu.git
@@ -42,6 +42,16 @@ ROS packages to integrate a robot torso on Pioneer LX mobile platform with two J
   ```
   sudo apt-get install ros-kinetic-serial
   sudo apt-get install ros-kinetic-joint-state-publisher-gui
+  ```
+
+- Install Gazebo 9 with ROS Kinetic
+  ```
+  sudo apt-get remove ros-kinetic-gazebo* gazebo*
+  sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+  wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+  sudo apt-get update
+  sudo apt-get install gazebo9 gazebo9-* ros-kinetic-gazebo9-*
+  sudo apt dist-upgrade
   ```
 
 ## Preparation
@@ -57,9 +67,33 @@ catkin_make
 
 ### Pioneer LX with two JACO2 arms
 
-- Move joints using a joint states controller gui in RViz
+- Move joints using a joint states controller GUI in RViz
   ```
-  cd catkin_ws/src/art-med_robots_ros/launch
-  roslaunch pioneer-lx-jaco2-joint-state-gui.launch
+  roslaunch art_med_robots_description robot_rviz.launch
   ```
-  <img src="https://github.com/juyoun726/ARTMED_JACO2/blob/master/wiki_images/pioneer-lx-jaco2-joint-states-gui.png" width="640">
+  <img src="https://github.com/juyoun726/art-med_robots_ros/blob/master/images/robot_rviz.png" width="640">
+  
+- Launch the robot in Gazebo world
+  ```
+  roslaunch art_med_robots_gazebo robot_world.launch
+  ```
+  <img src="https://github.com/juyoun726/art-med_robots_ros/blob/master/images/robot_world.png" width="640">
+  
+- Launch ROS control for the robot in Gazebo world
+  Launch Gazebo and ROS Control in order
+  ```
+  roslaunch art_med_robots_gazebo robot_world.launch
+  roslaunch art_med_robots_control robot_control.launch
+  ```
+  Or launch with a combined ROS launch file
+  ```
+  roslaunch art_med_robots_gazebo robot_gazebo.launch
+  ```
+ 
+- Try moving one joint
+  ```
+  rostopic pub -1 /robot/left_joint_2_position_controller/command std_msgs/Float64 "data: 2.0"
+  ```
+  <img src="https://github.com/juyoun726/art-med_robots_ros/blob/master/images/robot_gazebo.png" width="640">
+  
+
